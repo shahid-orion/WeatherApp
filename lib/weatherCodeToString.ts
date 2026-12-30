@@ -1,113 +1,58 @@
+export type WeatherIconName =
+  | 'sun'
+  | 'cloud-sun'
+  | 'cloud'
+  | 'fog'
+  | 'drizzle'
+  | 'rain'
+  | 'snow'
+  | 'thunder'
+
+export interface WeatherCodeInfo {
+  icon: WeatherIconName
+  label: string
+}
+
+export const DEFAULT_WEATHER_INFO: WeatherCodeInfo = {
+  icon: 'cloud-sun',
+  label: 'Unknown',
+}
+
 const weatherCodeToString: {
-  [key: number]: {
-    icon: string
-    label: string
-  }
+  [key: number]: WeatherCodeInfo
 } = {
-  0: {
-    icon: 'c01d',
-    label: 'Clear Sky',
-  },
-  1: {
-    icon: 'c02d',
-    label: 'Mainly Clear',
-  },
-  2: {
-    icon: 'c03d',
-    label: 'Partly Cloudy',
-  },
-  3: {
-    icon: 'c04d',
-    label: 'Overcast',
-  },
-  45: {
-    icon: 's05d',
-    label: 'Foggy',
-  },
-  48: {
-    icon: 'c062d',
-    label: 'Deposit rime fog',
-  },
-  51: {
-    icon: 'd01d',
-    label: 'Drizzle',
-  },
-  53: {
-    icon: 'd01d',
-    label: 'Drizzle',
-  },
-  55: {
-    icon: 'c062d',
-    label: 'Drizzle',
-  },
-  56: {
-    icon: 'd01d',
-    label: 'Freezing Drizzle',
-  },
-  57: {
-    icon: 'd01d',
-    label: 'Drizzle',
-  },
-  61: {
-    icon: 'r01d',
-    label: 'Rain',
-  },
-  63: {
-    icon: 'r01d',
-    label: 'Rain',
-  },
-  65: {
-    icon: 'r01d',
-    label: 'Rain',
-  },
-  66: {
-    icon: 'f01d',
-    label: 'Freezing Rain',
-  },
-  71: {
-    icon: 's02d',
-    label: 'Snow',
-  },
-  73: {
-    icon: 's02d',
-    label: 'Snow',
-  },
-  75: {
-    icon: 's02d',
-    label: 'Snow',
-  },
-  77: {
-    icon: 'd01d',
-    label: 'Snow Grains',
-  },
-  80: {
-    icon: 'r02d',
-    label: 'Rain Showers',
-  },
-  82: {
-    icon: 'r02d',
-    label: 'Rain Showers',
-  },
-  85: {
-    icon: 's01d',
-    label: 'Snow Showers',
-  },
-  86: {
-    icon: 's01d',
-    label: 'Snow Showers',
-  },
-  95: {
-    icon: 't04d',
-    label: 'Thunderstorm',
-  },
-  96: {
-    icon: 't04d',
-    label: 'Thunderstorm',
-  },
-  99: {
-    icon: 't04d',
-    label: 'Thunderstorm',
-  },
+  0: { icon: 'sun', label: 'Clear Sky' },
+  1: { icon: 'cloud-sun', label: 'Mainly Clear' },
+  2: { icon: 'cloud-sun', label: 'Partly Cloudy' },
+  3: { icon: 'cloud', label: 'Overcast' },
+  45: { icon: 'fog', label: 'Foggy' },
+  48: { icon: 'fog', label: 'Depositing rime fog' },
+  51: { icon: 'drizzle', label: 'Light Drizzle' },
+  53: { icon: 'drizzle', label: 'Moderate Drizzle' },
+  55: { icon: 'drizzle', label: 'Dense Drizzle' },
+  56: { icon: 'drizzle', label: 'Freezing Drizzle' },
+  57: { icon: 'drizzle', label: 'Dense Freezing Drizzle' },
+  61: { icon: 'rain', label: 'Slight Rain' },
+  63: { icon: 'rain', label: 'Moderate Rain' },
+  65: { icon: 'rain', label: 'Heavy Rain' },
+  66: { icon: 'rain', label: 'Freezing Rain' },
+  67: { icon: 'rain', label: 'Heavy Freezing Rain' },
+  71: { icon: 'snow', label: 'Slight Snow' },
+  73: { icon: 'snow', label: 'Moderate Snow' },
+  75: { icon: 'snow', label: 'Heavy Snow' },
+  77: { icon: 'snow', label: 'Snow Grains' },
+  80: { icon: 'rain', label: 'Slight Rain Showers' },
+  81: { icon: 'rain', label: 'Moderate Rain Showers' },
+  82: { icon: 'rain', label: 'Violent Rain Showers' },
+  85: { icon: 'snow', label: 'Slight Snow Showers' },
+  86: { icon: 'snow', label: 'Heavy Snow Showers' },
+  95: { icon: 'thunder', label: 'Thunderstorm' },
+  96: { icon: 'thunder', label: 'Thunderstorm with Slight Hail' },
+  99: { icon: 'thunder', label: 'Thunderstorm with Heavy Hail' },
+}
+
+export function getWeatherInfo(code: number): WeatherCodeInfo {
+  return weatherCodeToString[code] ?? DEFAULT_WEATHER_INFO
 }
 
 export default weatherCodeToString

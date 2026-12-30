@@ -1,3 +1,32 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@keyframes ai-float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes ai-wave {
+  0%,
+  100% {
+    transform: scaleY(0.4);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.animate-ai-float {
+  animation: ai-float 3s ease-in-out infinite;
+}
+
+.animate-ai-wave {
+  animation: ai-wave 1.1s ease-in-out infinite;
+  transform-origin: center;
+}

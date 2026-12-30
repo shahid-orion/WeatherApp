@@ -1,16 +1,11 @@
-//Since we have not fully migrated to Next.js 13 yet,
-//if you are using the `app` directory introduced in Next.js 13,
-//wrap your tremor components in another component by using the `"use client"` directive.
 'use client'
 
-import React, { useState } from 'react'
-
+import React, { useMemo, useState } from 'react'
 import { Country, City } from 'country-state-city'
 import Select from 'react-select'
 import { useRouter } from 'next/navigation'
-import { GlobeIcon } from '@heroicons/react/solid'
+import { Globe } from 'lucide-react'
 
-//options type
 type Option = {
   value: {
     latitude: string
@@ -20,7 +15,6 @@ type Option = {
   label: string
 } | null
 
-//CityOption type
 type CityOption = {
   value: {
     latitude: string
@@ -32,7 +26,7 @@ type CityOption = {
   label: string
 } | null
 
-const options = Country.getAllCountries().map((country) => ({
+const countryOptions = Country.getAllCountries().map((country) => ({
   value: {
     latitude: country.latitude,
     longitude: country.longitude,
@@ -40,35 +34,39 @@ const options = Country.getAllCountries().map((country) => ({
   },
   label: country.name,
 }))
-// const cityOptions = City.getCitiesOfCountry(selectedCountry.value.isoCode)?.map(
-//   (city) => ({
-//     value: {
-//       latitude: city.latitude,
-//       longitude: city.longitude,
-//       countryCode: city.countryCode,
-//       name: city.name,
-//       stateCode: city.stateCode,
-//     },
-//     label: city.name,
-//   })
-// )
 
-type Props = {}
-
-const CityPicker = (props: Props) => {
+const CityPicker = () => {
   const [selectedCountry, setSelectedCountry] = useState<Option>(null)
   const [selectedCity, setSelectedCity] = useState<CityOption>(null)
-  //Nextjs 13- useRouter imported from next/navigation
   const router = useRouter()
+
+  const cityOptions = useMemo(() => {
+    if (!selectedCountry) return []
+    const cities = City.getCitiesOfCountry(selectedCountry.value.isoCode) ?? []
+    return cities
+      .filter((city) => Boolean(city.latitude && city.longitude))
+      .map((city) => ({
+        value: {
+          latitude: city.latitude as string,
+          longitude: city.longitude as string,
+          countryCode: city.countryCode,
+          name: city.name,
+          stateCode: city.stateCode,
+        },
+        label: city.name,
+      }))
+  }, [selectedCountry])
 
   const handleSelectedCountry = (option: Option) => {
     setSelectedCountry(option)
     setSelectedCity(null)
   }
+
   const handleSelectedCity = (option: CityOption) => {
+    if (!option) return
     setSelectedCity(option)
     router.push(
-      `/location/${option?.value.name}/${option?.value.latitude}/${option?.value.longitude}`
+      `/location/${encodeURIComponent(option.value.name)}/${option.value.latitude}/${option.value.longitude}`
     )
   }
 
@@ -76,39 +74,36 @@ const CityPicker = (props: Props) => {
     <div className="space-y-4">
       <div className="space-y-2">
         <div className="flex items-center space-x-3 text-white/80">
-          <GlobeIcon className="h-5 w-5 text-white" />
+          <Globe className="h-5 w-5 text-white" />
           <label htmlFor="country">Country</label>
         </div>
         <Select
+          inputId="country"
+          instanceId="country-select"
           className="text-black"
           value={selectedCountry}
           onChange={handleSelectedCountry}
-          options={options}
+          options={countryOptions}
         />
       </div>
 
       {selectedCountry && (
         <div className="space-y-2">
           <div className="flex items-center space-x-3 text-white/80">
-            <GlobeIcon className="h-5 w-5 text-white" />
-            <label htmlFor="country">City</label>
+            <Globe className="h-5 w-5 text-white" />
+            <label htmlFor="city">City</label>
           </div>
           <Select
+            inputId="city"
+            instanceId="city-select"
             className="text-black"
             value={selectedCity}
             onChange={handleSelectedCity}
-            options={City.getCitiesOfCountry(
-              selectedCountry.value.isoCode
-            )?.map((state) => ({
-              value: {
-                latitude: state.latitude!,
-                longitude: state.longitude!,
-                countryCode: state.countryCode,
-                name: state.name,
-                stateCode: state.stateCode,
-              },
-              label: state.name,
-            }))}
+            options={cityOptions}
+            isDisabled={cityOptions.length === 0}
+            placeholder={
+              cityOptions.length === 0 ? 'No cities available' : 'Select a city...'
+            }
           />
         </div>
       )}

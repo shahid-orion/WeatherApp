@@ -1,3 +1,11 @@
+function safeDecodeCity(city: string): string {
+  try {
+    return decodeURIComponent(city)
+  } catch {
+    return city
+  }
+}
+
 export const cleanData = (data: Root, city: string) => {
   const {
     current_weather,
@@ -28,15 +36,16 @@ export const cleanData = (data: Root, city: string) => {
       weathercode,
     },
     hourly: {
-      temperature_2m: temperature_2m.slice(0, 24),
-      snowfall: snowfall.slice(0, 24),
-      rain: rain.slice(0, 24),
-      precipitation_probability: precipitation_probability.slice(0, 24),
-      uv_index: uv_index.slice(0, 24),
+      temperature_2m: temperature_2m?.slice(0, 24) ?? [],
+      snowfall: snowfall?.slice(0, 24) ?? [],
+      rain: rain?.slice(0, 24) ?? [],
+      relativehumidity_2m: relativehumidity_2m?.slice(0, 24) ?? [],
+      precipitation_probability: precipitation_probability?.slice(0, 24) ?? [],
+      uv_index: uv_index?.slice(0, 24) ?? [],
     },
     timezone,
     hourly_units,
     timezone_abbreviation,
-    city,
+    city: safeDecodeCity(city),
   }
 }

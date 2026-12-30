@@ -1,36 +1,64 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Weather AI
+
+A modern Next.js App Router weather dashboard providing live global forecasts, interactive hourly charts, and smart weather recommendations.
+
+## Tech Stack
+
+- **Framework:** Next.js 16 (App Router, Turbopack) & React 19
+- **Weather Data:** [Open-Meteo](https://open-meteo.com/) (free, no API key required)
+- **AI Recommendations:** OpenAI SDK v7 (supports OpenAI or free-tier OpenAI-compatible providers like Google Gemini, Groq, and OpenRouter, with built-in rule-based fallback recommendations)
+- **Charts & Icons:** Recharts & Lucide React
+- **Styling:** Tailwind CSS 3.4
+- **Testing:** Vitest
 
 ## Getting Started
 
-First, run the development server:
+1. **Install dependencies:**
+   ```bash
+   npm install
+   ```
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-```
+2. **Configure environment variables:**
+   Copy `.env.example` to `.env.local` (or `.env`) and optionally add an AI API key:
+   ```bash
+   cp .env.example .env.local
+   ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+   Free-tier OpenAI-compatible provider examples:
+   - **Google Gemini (free tier):**
+     ```env
+     OPENAI_API_KEY=your_gemini_api_key
+     OPENAI_BASE_URL=https://generativelanguage.googleapis.com/v1beta/openai/
+     OPENAI_MODEL=gemini-3.5-flash-lite
+     ```
+   - **Groq (free tier):**
+     ```env
+     OPENAI_API_KEY=your_groq_api_key
+     OPENAI_BASE_URL=https://api.groq.com/openai/v1
+     OPENAI_MODEL=llama-3.1-8b-instant
+     ```
+   - **OpenRouter (free models):**
+     ```env
+     OPENAI_API_KEY=your_openrouter_api_key
+     OPENAI_BASE_URL=https://openrouter.ai/api/v1
+     OPENAI_MODEL=meta-llama/llama-3.2-3b-instruct:free
+     ```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+   If no AI key is provided (or the provider errors/times out), the app automatically falls back to deterministic weather tips based on temperature, rain probability, UV index, wind speed, and humidity.
 
-[http://localhost:3000/api/hello](http://localhost:3000/api/hello) is an endpoint that uses [Route Handlers](https://beta.nextjs.org/docs/routing/route-handlers). This endpoint can be edited in `app/api/hello/route.ts`.
+3. **Run the development server:**
+   ```bash
+   npm run dev
+   ```
+   Open [http://localhost:3000](http://localhost:3000).
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+## Scripts
 
-## Learn More
+- `npm run dev` — start the development server
+- `npm run build` — create an optimized production build
+- `npm run start` — serve the production build
+- `npm test` — run unit tests with Vitest
 
-To learn more about Next.js, take a look at the following resources:
+## Deployment
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+Deploy directly on [Vercel](https://vercel.com/). Add your optional `OPENAI_API_KEY` (and `OPENAI_BASE_URL` / `OPENAI_MODEL` if using a free-tier compatible provider) in the Vercel project environment settings.

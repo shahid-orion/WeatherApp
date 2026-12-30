@@ -1,20 +1,30 @@
-'use client'
-import React from 'react'
-
-import { Card, Color, Metric, Text } from '@tremor/react'
+type StatColor = 'red' | 'green' | 'rose' | 'blue' | 'yellow' | 'teal'
 
 type Props = {
   title: string
   metric: string
-  color?: Color
+  color?: StatColor
 }
 
-const StatCard = ({ title, metric, color }: Props) => {
+const BORDER_COLOR_MAP: Record<StatColor, string> = {
+  red: 'border-t-red-500',
+  green: 'border-t-emerald-500',
+  rose: 'border-t-rose-500',
+  blue: 'border-t-blue-500',
+  yellow: 'border-t-amber-500',
+  teal: 'border-t-teal-500',
+}
+
+const StatCard = ({ title, metric, color = 'blue' }: Props) => {
   return (
-    <Card decoration="top" decorationColor={color}>
-      <Text>{title}</Text>
-      <Metric>{metric}</Metric>
-    </Card>
+    <div
+      className={`w-full rounded-lg border border-slate-200 border-t-4 bg-white p-5 shadow-sm ${BORDER_COLOR_MAP[color]}`}
+    >
+      <p className="text-sm font-medium text-slate-500">{title}</p>
+      <p className="mt-1 text-3xl font-semibold tracking-tight text-slate-900">
+        {metric}
+      </p>
+    </div>
   )
 }
 
